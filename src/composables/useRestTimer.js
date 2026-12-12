@@ -1,0 +1,2 @@
+import { ref,onUnmounted } from 'vue';
+export function useRestTimer(){const remaining=ref(0),running=ref(false);let timer=null;function stop(){if(timer)clearInterval(timer);timer=null;running.value=false;}function start(seconds=120){stop();remaining.value=seconds;running.value=true;timer=setInterval(()=>{if(remaining.value>0)remaining.value--;else{stop();if('vibrate'in navigator)navigator.vibrate?.([120,80,120]);}},1000);}function adjust(n){remaining.value=Math.max(0,remaining.value+n);}onUnmounted(stop);return{remaining,running,start,stop,adjust};}
