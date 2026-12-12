@@ -15,7 +15,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
       - name: Enforce zero TypeScript
         run: |
           if find . -path './.git' -prune -o \( -name '*.ts' -o -name '*.tsx' -o -name 'tsconfig.json' \) -print | grep -q .; then echo 'TypeScript artifacts are forbidden'; exit 1; fi
