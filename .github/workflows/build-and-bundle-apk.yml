@@ -21,6 +21,8 @@ jobs:
           if find . -path './.git' -prune -o \( -name '*.ts' -o -name '*.tsx' -o -name 'tsconfig.json' \) -print | grep -q .; then echo 'TypeScript artifacts are forbidden'; exit 1; fi
       - name: Install dependencies
         run: npm install
+      - name: Run engine tests
+        run: npm test
       - name: Build web app
         run: npm run build
       - name: Upload web bundle
